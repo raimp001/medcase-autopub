@@ -1,0 +1,79 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: medcase_postgres
+    environment:
+      POSTGRES_DB: medcase_db
+      POSTGRES_USER: medcase
+      POSTGRES_PASSWORD: medcase_dev_only
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medcase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis (Celery broker + result backend)
+  redis:
+    image: redis:7-alpine
+    container_name: medcase_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medcase_backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Celery Worker (async tasks: case detection, AI drafting)
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medcase_celery
+    env_file: .env
+    depends_on:
+      - redis
+      - postgres
+    command: celery -A app.tasks worker --loglevel=info --concurrency=4
+
+  # Presidio Analyzer (NLP-based PHI detection)
+  presidio_analyzer:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    container_name: medcase_presidio_analyzer
+    ports:
+      - "5002:3000"
+
+  # Presidio Anonymizer (PHI replacement)
+  presidio_anonymizer:
+    image: mcr.microsoft.com/presidio-anonymizer:latest
+    container_name: medcase_presidio_anonymizer
+    ports:
+      - "5001:3000"
+
+volumes:
+  postgres_data:

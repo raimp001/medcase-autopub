@@ -1,0 +1,70 @@
+# MedCase AutoPub — Progress Tracker
+# Updated by Ralph Loop on each iteration
+# Format: [ ] = todo, [WIP] = in progress, [x] = complete
+
+## P0 — MVP Tasks
+
+[ ] INFRA-001: Docker Compose with PostgreSQL, Redis, backend, frontend services
+[ ] INFRA-002: FastAPI app factory with health check endpoint
+[ ] INFRA-003: PostgreSQL async SQLAlchemy setup with Alembic migrations
+[ ] INFRA-004: Celery + Redis worker configuration
+[ ] INFRA-005: .env.example with all required environment variables
+
+[ ] FHIR-001: SMART on FHIR OAuth 2.0 client (authorization code flow)
+[ ] FHIR-002: FHIR R4 Patient resource fetcher
+[ ] FHIR-003: FHIR R4 Condition, Observation, MedicationRequest fetchers
+[ ] FHIR-004: FHIR R4 DiagnosticReport and Procedure fetchers
+
+[ ] DETECT-001: ICD-10 rarity scoring database (SQLite or JSON lookup table)
+[ ] DETECT-002: Nightly case detection Celery task
+[ ] DETECT-003: Lab value anomaly detection (Z-score based)
+[ ] DETECT-004: Case flagging and storage in PostgreSQL
+[ ] DETECT-005: Fellow dashboard API endpoint (GET /api/cases/flagged)
+
+[ ] DRAFT-001: Claude API client with retry and rate limiting
+[ ] DRAFT-002: FHIR data → structured context formatter
+[ ] DRAFT-003: CARE guidelines prompt template
+[ ] DRAFT-004: PubMed API client for citation fetching
+[ ] DRAFT-005: Case report generation Celery task
+[ ] DRAFT-006: Draft storage and versioning (Markdown)
+
+[ ] CONSENT-001: Consent form template (Markdown → HTML)
+[ ] CONSENT-002: SMART on FHIR patient portal message delivery
+[ ] CONSENT-003: E-signature capture API endpoint
+[ ] CONSENT-004: Consent audit log model and storage
+[ ] CONSENT-005: Consent withdrawal endpoint
+
+[ ] DEID-001: Presidio analyzer and anonymizer setup
+[ ] DEID-002: HIPAA Safe Harbor 18-identifier pipeline
+[ ] DEID-003: Date shifting logic (consistent per patient)
+[ ] DEID-004: De-identification confidence scoring
+[ ] DEID-005: Human review flagging for low-confidence cases
+
+[ ] REVIEW-001: Next.js physician review portal scaffold
+[ ] REVIEW-002: Markdown editor component (TipTap or Monaco)
+[ ] REVIEW-003: AI vs. human edit tracking
+[ ] REVIEW-004: Attending approval workflow API
+[ ] REVIEW-005: Co-author invitation (email)
+
+[ ] AUTH-001: JWT authentication middleware (FastAPI)
+[ ] AUTH-002: Role-based access control (Fellow, Attending, Coordinator, Admin)
+[ ] AUTH-003: SMART on FHIR token validation
+
+[ ] TEST-001: Synthetic FHIR patient fixture generator
+[ ] TEST-002: Unit tests for rare case detector (>80% coverage)
+[ ] TEST-003: Unit tests for de-identifier (>90% coverage)
+[ ] TEST-004: Integration test for full consent flow
+
+## P1 — Core Product Tasks
+[ ] PUB-001: Journal recommendation engine
+[ ] PUB-002: AMA citation format generator
+[ ] PUB-003: Manuscript PDF export (Pandoc)
+[ ] PUB-004: NCBI submission API client
+[ ] PUB-005: Submission status tracking
+[ ] EMR-001: DOI write-back to FHIR DocumentReference
+[ ] IRB-001: IRB template auto-population
+
+## P2 — Future Tasks
+[ ] ML-001: Train rarity model on institutional data
+[ ] DASH-001: Department publication dashboard
+[ ] FED-001: Multi-institutional case matching
